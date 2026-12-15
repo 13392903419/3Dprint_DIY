@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手办选款册 · 初雪双人系列</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#302941;--lilac:#6444a4;--soft:#f1ebfc;--muted:#696277}
+body{margin:0;background:#faf9fd;color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9673ff;outline-offset:3px}
+main{max-width:1260px;padding:34px 44px 28px;margin:auto}
+header,.line,.pair,.choice,footer{display:flex;align-items:center}
+header{justify-content:space-between;gap:20px;margin-bottom:25px}
+sup{font:bold 12px system-ui;color:#7355a6;background:var(--soft);border-radius:18px;padding:5px 10px;vertical-align:middle;letter-spacing:1px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,3vw,39px);font-weight:780;letter-spacing:1px;line-height:1.4}
+header p{color:var(--muted);font-size:15px;margin-top:5px}
+.series{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:650;font-size:16px;letter-spacing:1px}
+.series svg{color:var(--lilac);width:28px}
+.series small{display:block;font-size:10px;letter-spacing:2.4px;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+article,aside{border-radius:22px;position:relative;min-width:0}
+article{isolation:isolate;background:white;box-shadow:0 2px 5px #24143007,0 0 0 1px #e9e5ee;transition:box-shadow .16s}
+article:hover{box-shadow:0 5px 18px #51358019,0 0 0 1px #baadd4}
+article.on{box-shadow:0 0 0 3px #825bbf,0 4px 20px #40207416}
+article img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:22px 22px 0 0}
+article .choose{display:block;text-align:left;width:100%;border-radius:22px}
+.num,.zoom{position:absolute;top:13px;background:#fffffff5;color:var(--ink);display:grid;place-items:center;border-radius:40px;height:34px}
+.num{left:13px;font:700 15px/1 system-ui;width:42px;letter-spacing:1px}
+.zoom{right:13px;width:34px}
+.zoom:hover{background:var(--ink);color:#fff}
+svg{display:block;width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.caption{padding:15px 18px 18px;display:block}
+.line{gap:9px;font-size:21px;font-weight:730}
+.tag{font-size:12px;font-weight:540;background:var(--soft);color:#654496;border-radius:6px;padding:3px 7px}
+article:nth-child(-n+2) .tag{background:#e7f2f9;color:#336080}
+.ind{margin-left:auto;display:grid;place-items:center;border-radius:100%;border:1.5px solid #d8d2df;width:22px;height:22px;color:transparent}
+.on .ind,.on .num{color:white;background:var(--lilac);border-color:var(--lilac)}
+.detail{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:6px}
+aside{background:#ede7fa;display:flex;flex-direction:column;gap:12px;padding:23px}
+aside h2{font-size:21px}
+aside label,aside p{font-size:14px;line-height:1.6}
+.choice{justify-content:space-between;gap:8px}
+#current{font-size:14px;font-weight:700;color:var(--lilac)}
+textarea{min-height:72px;flex:1;width:100%;resize:vertical;border:1px solid #dbd1ed;background:#ffffffd6;border-radius:12px;font-size:14px;line-height:1.6;padding:12px 14px}
+textarea::placeholder{color:#716a80}
+.primary{background:var(--ink);color:white;border-radius:13px;font-size:15px;font-weight:640;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;min-height:48px}
+.primary:hover{background:var(--lilac)}
+.primary:disabled{cursor:default;background:#d5cbe5;color:#5e536e}
+#status{min-height:22px;color:#5d536d;font-size:13px}
+footer{justify-content:space-between;font-size:13px;color:var(--muted);margin-top:22px;gap:12px;flex-wrap:wrap}
+.pair{gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;background:#aecded}
+.dot+span+.dot{background:#343142;margin-left:9px}
+dialog{width:min(94vw,960px);border:0;padding:0;border-radius:22px;color:var(--ink);box-shadow:0 20px 60px #23142e33}
+dialog::backdrop{background:#1c132fa8}
+dialog img{width:100%;max-height:72vh;object-fit:contain;display:block;background:#fdf6ef}
+dialog .line{justify-content:space-between;padding:14px 18px;flex-wrap:wrap;font-size:18px}
+#close{position:absolute;top:15px;right:15px;width:40px;height:40px;border-radius:50%;background:white;font-size:26px}
+@media(max-width:1050px){main{padding:28px}.grid{gap:16px}.caption{padding:13px}.detail{font-size:13px}.line{font-size:18px}aside{padding:16px;gap:9px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.series{display:none}main{padding:22px 16px}header p{font-size:14px}.caption{padding:14px}aside{gap:12px}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}header{margin-bottom:18px}.line{font-size:20px}aside{padding:19px}textarea{min-height:95px;font-size:16px}#current{font-size:13px}footer{margin-bottom:12px}dialog .line{font-size:16px}}
+</style>
+</head><body>
+<main>
+<header><div><h1>手办选款册 <sup>5 款</sup></h1><p>点选喜欢的造型，复制请求到 Codex。也可以直接回复款式编号。</p></div>
+<div class="series"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg><div>初雪双人系列<small>FIRST SNOW</small></div></div></header>
+<section class="grid" aria-label="手办造型">
+<aside id="panel">
+<div class="choice"><h2>我的选款</h2><span id="current" aria-live="polite">尚未选择</span></div>
+<label for="request">可修改请求，换动物、换手持物，或给不同人物选不同款。</label>
+<textarea id="request" placeholder="选中款式后，这里会生成三视图请求。" spellcheck="false"></textarea>
+<button class="primary" id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-1a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>复制三视图请求</button>
+<p role="status" id="status">将请求和参考照片一起发给 Codex。</p>
+</aside></section>
+<footer><div class="pair"><i class="dot"></i><span>左 · 蓝衣女生</span><i class="dot"></i><span>右 · 黑衣女生</span></div><span>3D 造型效果图 · 实际打印细节随尺寸与工艺变化</span></footer>
+</main>
+<dialog aria-labelledby="largeTitle"><button id="close" aria-label="关闭大图">×</button><img id="big" alt=""><div class="line"><strong id="largeTitle"></strong><button class="primary" id="use">选择这款</button></div></dialog>
+<script>
+const items=[
+['01-paws','萌宠趴趴','动物趴姿','小爪托着脸，发色和眼镜变成萌宠特征。'],
+['02-bouquet','捧花小兽','动物站姿','穿上小外套，双爪捧花，也能换成纪念物。'],
+['03-hood','头套团子','人脸 · 头套','动物头套包住脸颊，配上圆肚子和豆豆脚。'],
+['04-chibi','全身萌偶','人脸 · 全身','保留发型、穿搭和动作，最接近照片原貌。'],
+['05-bunny','兔帽奶团','人脸 · 软帽','兔耳帽露出刘海和耳朵，配上小小连体衣。']
+];
+const $=s=>document.querySelector(s),box=$('#request'),copy=$('#copy'),panel=$('#panel'),dlg=$('dialog'),msg=$('#status');
+const title=i=>items[i][0].slice(0,2)+' '+items[i][1];
+let zoomIndex=0,selected=-1;
+const saved=new Map();
+function choose(i){
+ if(selected!==i){
+  if(selected!==-1||box.value)saved.set(selected,box.value);
+  selected=i;
+  box.value=saved.get(i)??('用 $figurine-print 按「'+title(i)+'」给我上传的照片做手办。每个角色单独生成正面、侧面和背面三视图，等我确认后再建模。');
+ }
+ document.querySelectorAll('article').forEach((el,j)=>{el.classList.toggle('on',j===i);el.firstElementChild.setAttribute('aria-pressed',String(j===i))});
+ $('#current').textContent=title(i);copy.disabled=!box.value.trim();msg.textContent='将请求和参考照片一起发给 Codex。';
+ if(panel.getBoundingClientRect().bottom>innerHeight||panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+items.forEach(([file,name,tag,desc],i)=>{
+ const el=document.createElement('article');
+ el.innerHTML='<button class="choose" aria-pressed="false"><span class="num">'+file.slice(0,2)+'</span><img src="'+file+'.jpg" alt="'+name+'双人示例"><span class="caption"><span class="line">'+name+'<span class="tag">'+tag+'</span><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg></span></span><span class="detail">'+desc+'</span></span></button><button class="zoom" aria-label="放大'+name+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></button>';
+ el.firstElementChild.onclick=()=>choose(i);
+ el.lastElementChild.onclick=()=>{zoomIndex=i;$('#big').src=file+'.jpg';$('#big').alt=name;$('#largeTitle').textContent=title(i);dlg.showModal()};
+ panel.before(el);
+});
+$('#close').onclick=()=>dlg.close();
+$('#use').onclick=()=>{dlg.close();choose(zoomIndex)};
+box.oninput=()=>{copy.disabled=!box.value.trim();msg.textContent='将请求和参考照片一起发给 Codex。'};
+copy.onclick=async()=>{
+ let ok=false;
+ try{await navigator.clipboard.writeText(box.value);ok=true}
+ catch{box.focus();box.select();try{ok=document.execCommand('copy')}catch{}}
+ msg.textContent=ok?'已复制，粘贴到 Codex 并附上照片即可。':'文字已选中，请手动复制。';
+};
+</script></body></html>

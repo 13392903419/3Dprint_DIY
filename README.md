@@ -1,8 +1,32 @@
 # 3Dprint DIY · 照片转手办
 
-`figurine-print` 是一个 Codex 技能，用来把参考照片或插画制作成全彩 3D 打印手办。每个角色单独出三视图，确认造型后在 Blender 前台分步建模，最终交付独立的打印压缩包。
+`figurine-print` 是一个 Codex 技能，用来把参考照片或插画制作成全彩 3D 打印手办。先参考五种造型选款，每个角色单独出三视图，确认造型后在 Blender 前台分步建模，最终交付独立的打印压缩包。
 
 [下载技能包](./figurine-print.zip) · [查看技能定义](./figurine-print/SKILL.md) · [前台建模](./figurine-print/references/live.md) · [导出与验收](./figurine-print/references/print.md)
+
+## 先选造型
+
+同样的两位女生，左边是蓝衣长黑发，右边是黑衣棕发、戴圆框眼镜。前两款变成小动物，后三款保留人脸。点击图片可看大图。下图是 3D 造型效果图，实物细节取决于打印尺寸和工艺。
+
+| 01 萌宠趴趴 | 02 捧花小兽 |
+| :---: | :---: |
+| ![萌宠趴趴](./figurine-print/assets/styles/01-paws.jpg) | ![捧花小兽](./figurine-print/assets/styles/02-bouquet.jpg) |
+| 趴姿小动物，前爪托腮 | 站立小动物，花束可换成纪念物 |
+
+| 03 头套团子 | 04 全身萌偶 |
+| :---: | :---: |
+| ![头套团子](./figurine-print/assets/styles/03-hood.jpg) | ![全身萌偶](./figurine-print/assets/styles/04-chibi.jpg) |
+| 动物头套包住脸颊，圆身小脚 | 保留发型、穿搭、随身物件和动作 |
+
+### 05 兔帽奶团
+
+<img src="./figurine-print/assets/styles/05-bunny.jpg" width="460" alt="兔帽奶团">
+
+兔耳软帽露出刘海和人耳，搭配极简连体衣。可以换成其他帽型。
+
+[查看各款细节和打印建议](./figurine-print/references/styles.md)
+
+解压技能包后，用浏览器打开 `figurine-print/assets/styles/index.html` 即可离线选款、放大图片、编辑并复制请求。把请求和照片发给 Codex 即可继续。也可直接在对话中回复编号，例如“左边选 01，右边选 03”。已经指定造型或有确认稿时会跳过选款。
 
 ## 安装与使用
 
@@ -12,12 +36,13 @@
 2. 将整个文件夹放入 `~/.codex/skills/`。若设置过 `CODEX_HOME`，则放入该目录的 `skills/` 下。确认文件路径为 `skills/figurine-print/SKILL.md`。
 3. 在 Codex 新会话中上传参考图，并输入以下示例请求。
 
-> 用 $figurine-print 把照片里的两个人分别做成 Q 版手办。头和身体的高度比为 1:1，总高各 35 mm。先给我看每个人的正面、侧面、背面，等我确认后在 Blender 前台建模，最后分别导出全彩打印包。
+> 用 $figurine-print 先给我看五款参考图。我选定后，把照片里的两个人分别做成 35 mm 高的手办。先给我看每个人的正面、侧面、背面，等我确认后在 Blender 前台建模，最后分别导出全彩打印包。
 
 ## 工作流程
 
 | 阶段 | 结果 |
 | --- | --- |
+| 选款 | 按编号、名字或自定义需求选择手办风格 |
 | 确认造型 | 每人一张正、侧、背三视图，可按反馈调整 |
 | 前台建模 | 在独立窗口逐步创建实际几何体，保存可编辑的 .blend 工程 |
 | 打印准备 | 根据目标高度处理连接强度、网格合并、减面、UV 和颜色烘焙 |
