@@ -81,16 +81,17 @@ dialog .line{justify-content:space-between;padding:14px 18px;flex-wrap:wrap;font
 <script>
 const items=[
 ['01-paws','萌宠趴趴','动物趴姿','小爪托着脸，发色和眼镜变成萌宠特征。'],
-['02-portrait','大头小像','人脸 · 头像','只留脸和发型，用刘海和配饰突出个性。'],
+['02-portrait','大头小像','人脸 · 头像','只做头像。一个好奇仰望，一个微笑回望。'],
 ['03-hood','头套团子','人脸 · 头套','动物头套包住脸颊，配上圆肚子和豆豆脚。'],
-['04-chibi','全身萌偶','人脸 · 全身','保留发型、穿搭和动作，最接近照片原貌。'],
+['04-chibi','全身萌偶','人脸 · 全身','挥手笑与侧目浅笑，保留穿搭和随身小包。'],
 ['05-bunny','兔帽奶团','人脸 · 软帽','兔耳帽露出刘海和耳朵，配上小小连体衣。'],
-['06-phone','手机趴趴','人脸 · 趴姿','双手搭在手机边沿，身后藏着一条小尾巴。'],
-['07-sprites','幻梦精灵','幻想生物','把发色和配饰变成小精灵的花纹与翅膀。'],
-['08-seated','软糖坐坐','人脸 · 坐姿','双手放在膝间，脚丫朝前，露出小肉垫。']
+['06-phone','手机趴趴','人脸 · 趴姿','趴在手机边沿，一个探头看，一个闭眼笑。'],
+['07-sprites','幻梦精灵','幻想生物','星星狐露出小尖牙，月亮熊弯眼浅笑。'],
+['08-seated','软糖坐坐','人脸 · 坐姿','脚心朝前。一个笑弯眼，一个看向同伴。']
 ];
 const $=s=>document.querySelector(s),box=$('#request'),copy=$('#copy'),panel=$('#panel'),dlg=$('dialog'),msg=$('#status');
 const notes={'02':'只做头部，不加肩膀和身体。','06':'保留人物脸和趴姿，只做公仔，手机仅作放置示意。','07':'将人物特征转化成原创小动物或幻想生物。','08':'正、侧、背三面都保持双脚向前的固定坐姿。'};
+const printStyle=id=>['02','04','06','07','08'].includes(id)?'以小尺寸打印效果为先，简化纹理和配色，保留大块轮廓，腮红柔和晕染。按人物分别设计眼型、视线和表情。':'';
 const title=i=>items[i][0].slice(0,2)+' '+items[i][1];
 let zoomIndex=0,selected=-1;
 const saved=new Map();
@@ -98,7 +99,7 @@ function choose(i){
  if(selected!==i){
   if(selected!==-1||box.value)saved.set(selected,box.value);
   selected=i;
-  box.value=saved.get(i)??('用 $figurine-print 按「'+title(i)+'」给我上传的照片做手办。'+(notes[items[i][0].slice(0,2)]||'')+'每个角色单独生成正面、侧面和背面三视图，等我确认后再建模。');
+  box.value=saved.get(i)??('用 $figurine-print 按「'+title(i)+'」给我上传的照片做手办。'+(notes[items[i][0].slice(0,2)]||'')+printStyle(items[i][0].slice(0,2))+'每个角色单独生成正面、侧面和背面三视图，等我确认后再建模。');
  }
  document.querySelectorAll('article').forEach((el,j)=>{el.classList.toggle('on',j===i);el.firstElementChild.setAttribute('aria-pressed',String(j===i))});
  $('#current').textContent=title(i);copy.disabled=!box.value.trim();msg.textContent='将请求和参考照片一起发给 Codex。';
