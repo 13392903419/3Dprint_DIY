@@ -1,0 +1,4 @@
+interface:
+  display_name: "照片转手办 · 全彩 3D 打印"
+  short_description: "从参考图和三视图确认，到 Blender 前台建模与全彩打印压缩包"
+  default_prompt: "请用 $figurine-print 按我上传的照片制作手办，先给我看单人三视图，等我确认后在 Blender 前台分步建模，最后按指定高度导出全彩打印 ZIP。"
