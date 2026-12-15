@@ -91,7 +91,7 @@ const items=[
 ];
 const $=s=>document.querySelector(s),box=$('#request'),copy=$('#copy'),panel=$('#panel'),dlg=$('dialog'),msg=$('#status');
 const notes={'02':'只做头部，不加肩膀和身体。','06':'保留人物脸和趴姿，只做公仔，手机仅作放置示意。','07':'将人物特征转化成原创小动物或幻想生物。','08':'正、侧、背三面都保持双脚向前的固定坐姿。'};
-const printStyle=id=>['02','04','06','07','08'].includes(id)?'以小尺寸打印效果为先，简化纹理和配色，保留大块轮廓，腮红柔和晕染。按人物分别设计眼型、视线和表情。':'';
+const printStyle=id=>['02','04','06','07','08'].includes(id)?'以小尺寸打印效果为先，简化纹理和配色，保留大块轮廓，腮红柔和晕染。按人物分别设计眼型、视线和表情。':'保留原款神态和造型，头发只留圆润的大块轮廓和主要分缝，不加密集发丝和刻纹。';
 const title=i=>items[i][0].slice(0,2)+' '+items[i][1];
 let zoomIndex=0,selected=-1;
 const saved=new Map();
