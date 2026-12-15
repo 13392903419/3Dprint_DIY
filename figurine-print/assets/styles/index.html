@@ -34,7 +34,7 @@ svg{display:block;width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .caption{padding:15px 18px 18px;display:block}
 .line{gap:9px;font-size:21px;font-weight:730}
 .tag{font-size:12px;font-weight:540;background:var(--soft);color:#654496;border-radius:6px;padding:3px 7px}
-article:nth-child(-n+2) .tag{background:#e7f2f9;color:#336080}
+article:nth-child(1) .tag,article:nth-child(7) .tag{background:#e7f2f9;color:#336080}
 .ind{margin-left:auto;display:grid;place-items:center;border-radius:100%;border:1.5px solid #d8d2df;width:22px;height:22px;color:transparent}
 .on .ind,.on .num{color:white;background:var(--lilac);border-color:var(--lilac)}
 .detail{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:6px}
@@ -60,16 +60,17 @@ dialog .line{justify-content:space-between;padding:14px 18px;flex-wrap:wrap;font
 #close{position:absolute;top:15px;right:15px;width:40px;height:40px;border-radius:50%;background:white;font-size:26px}
 @media(max-width:1050px){main{padding:28px}.grid{gap:16px}.caption{padding:13px}.detail{font-size:13px}.line{font-size:18px}aside{padding:16px;gap:9px}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.series{display:none}main{padding:22px 16px}header p{font-size:14px}.caption{padding:14px}aside{gap:12px}}
+@media(min-width:581px) and (max-width:900px){aside{grid-column:1/-1}}
 @media(max-width:580px){.grid{grid-template-columns:1fr}header{margin-bottom:18px}.line{font-size:20px}aside{padding:19px}textarea{min-height:95px;font-size:16px}#current{font-size:13px}footer{margin-bottom:12px}dialog .line{font-size:16px}}
 </style>
 </head><body>
 <main>
-<header><div><h1>手办选款册 <sup>5 款</sup></h1><p>点选喜欢的造型，复制请求到 Codex。也可以直接回复款式编号。</p></div>
+<header><div><h1>手办选款册 <sup>8 款</sup></h1><p>点选喜欢的造型，复制请求到 Codex。也可以直接回复款式编号。</p></div>
 <div class="series"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg><div>初雪双人系列<small>FIRST SNOW</small></div></div></header>
 <section class="grid" aria-label="手办造型">
 <aside id="panel">
 <div class="choice"><h2>我的选款</h2><span id="current" aria-live="polite">尚未选择</span></div>
-<label for="request">可修改请求，换动物、换手持物，或给不同人物选不同款。</label>
+<label for="request">可修改请求，换动物、改配色，或给不同人物选不同款。</label>
 <textarea id="request" placeholder="选中款式后，这里会生成三视图请求。" spellcheck="false"></textarea>
 <button class="primary" id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-1a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg>复制三视图请求</button>
 <p role="status" id="status">将请求和参考照片一起发给 Codex。</p>
@@ -80,12 +81,16 @@ dialog .line{justify-content:space-between;padding:14px 18px;flex-wrap:wrap;font
 <script>
 const items=[
 ['01-paws','萌宠趴趴','动物趴姿','小爪托着脸，发色和眼镜变成萌宠特征。'],
-['02-bouquet','捧花小兽','动物站姿','穿上小外套，双爪捧花，也能换成纪念物。'],
+['02-portrait','大头小像','人脸 · 头像','只留脸和发型，用刘海和配饰突出个性。'],
 ['03-hood','头套团子','人脸 · 头套','动物头套包住脸颊，配上圆肚子和豆豆脚。'],
 ['04-chibi','全身萌偶','人脸 · 全身','保留发型、穿搭和动作，最接近照片原貌。'],
-['05-bunny','兔帽奶团','人脸 · 软帽','兔耳帽露出刘海和耳朵，配上小小连体衣。']
+['05-bunny','兔帽奶团','人脸 · 软帽','兔耳帽露出刘海和耳朵，配上小小连体衣。'],
+['06-phone','手机趴趴','人脸 · 趴姿','双手搭在手机边沿，身后藏着一条小尾巴。'],
+['07-sprites','幻梦精灵','幻想生物','把发色和配饰变成小精灵的花纹与翅膀。'],
+['08-seated','软糖坐坐','人脸 · 坐姿','双手放在膝间，脚丫朝前，露出小肉垫。']
 ];
 const $=s=>document.querySelector(s),box=$('#request'),copy=$('#copy'),panel=$('#panel'),dlg=$('dialog'),msg=$('#status');
+const notes={'02':'只做头部，不加肩膀和身体。','06':'保留人物脸和趴姿，只做公仔，手机仅作放置示意。','07':'将人物特征转化成原创小动物或幻想生物。','08':'正、侧、背三面都保持双脚向前的固定坐姿。'};
 const title=i=>items[i][0].slice(0,2)+' '+items[i][1];
 let zoomIndex=0,selected=-1;
 const saved=new Map();
@@ -93,7 +98,7 @@ function choose(i){
  if(selected!==i){
   if(selected!==-1||box.value)saved.set(selected,box.value);
   selected=i;
-  box.value=saved.get(i)??('用 $figurine-print 按「'+title(i)+'」给我上传的照片做手办。每个角色单独生成正面、侧面和背面三视图，等我确认后再建模。');
+  box.value=saved.get(i)??('用 $figurine-print 按「'+title(i)+'」给我上传的照片做手办。'+(notes[items[i][0].slice(0,2)]||'')+'每个角色单独生成正面、侧面和背面三视图，等我确认后再建模。');
  }
  document.querySelectorAll('article').forEach((el,j)=>{el.classList.toggle('on',j===i);el.firstElementChild.setAttribute('aria-pressed',String(j===i))});
  $('#current').textContent=title(i);copy.disabled=!box.value.trim();msg.textContent='将请求和参考照片一起发给 Codex。';
